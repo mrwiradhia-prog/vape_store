@@ -1,0 +1,196 @@
+/* Import Font Keren dari Google */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+/* --- 1. VARIABEL WARNA (Gampang ganti warna) --- */
+:root {
+    --primary: #4e54c8;       /* Warna Utama (Biru Ungu) */
+    --primary-dark: #8f94fb;  /* Gradasi Utama */
+    --accent: #ff6b6b;        /* Merah soft untuk Hapus/Keluar */
+    --success: #1dd1a1;       /* Hijau segar untuk Tambah/Masuk */
+    --warning: #feca57;       /* Kuning untuk Edit */
+    --dark: #2d3436;          /* Teks Gelap */
+    --light: #f1f2f6;         /* Background */
+    --white: #ffffff;
+    --shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* --- 2. RESET & BODY --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    color: var(--dark);
+    min-height: 100vh;
+    padding: 40px 20px;
+}
+
+/* --- 3. CONTAINER (KOTAK UTAMA) --- */
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    background: var(--white);
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1); /* Bayangan lembut */
+    animation: fadeIn 0.8s ease-in-out;
+}
+
+/* Animasi muncul pelan */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- 4. TYPOGRAPHY --- */
+h2, h3 {
+    color: var(--dark);
+    margin-bottom: 25px;
+    font-weight: 600;
+    position: relative;
+    display: inline-block;
+}
+
+/* Garis bawah hiasan pada judul */
+h2::after, h3::after {
+    content: '';
+    display: block;
+    width: 50%;
+    height: 4px;
+    background: linear-gradient(to right, var(--primary), var(--primary-dark));
+    margin-top: 5px;
+    border-radius: 2px;
+}
+
+/* --- 5. TOMBOL (BUTTONS) --- */
+.btn {
+    display: inline-block;
+    padding: 12px 20px;
+    text-decoration: none;
+    color: var(--white);
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    margin-right: 8px;
+}
+
+.btn:hover {
+    transform: translateY(-2px); /* Efek naik dikit pas di hover */
+    box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+}
+
+/* Varian Warna Tombol */
+.btn-add {
+    background: linear-gradient(45deg, #11998e, #38ef7d); /* Gradasi Hijau */
+}
+.btn-blue, .btn-transaksi {
+    background: linear-gradient(45deg, #4e54c8, #8f94fb); /* Gradasi Ungu-Biru */
+}
+.btn-gray, .btn-history {
+    background: linear-gradient(45deg, #636e72, #b2bec3); /* Gradasi Abu */
+}
+.btn-edit {
+    background: var(--warning);
+    color: var(--dark);
+    font-weight: bold;
+}
+.btn-del {
+    background: var(--accent);
+}
+.btn-sm {
+    padding: 6px 12px;
+    font-size: 12px;
+    border-radius: 5px;
+}
+
+/* --- 6. TABEL --- */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 25px;
+    background: var(--white);
+    overflow: hidden;
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.05);
+}
+
+th, td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+}
+
+th {
+    background-color: var(--primary); /* Header tabel warna ungu */
+    color: var(--white);
+    text-transform: uppercase;
+    font-size: 13px;
+    letter-spacing: 1px;
+}
+
+tr:hover {
+    background-color: #f8f9fa; /* Highlight baris pas kursor lewat */
+}
+
+/* --- 7. FORM --- */
+form {
+    max-width: 600px;
+    margin: 0 auto;
+    background: #fdfdfd;
+    padding: 30px;
+    border-radius: 10px;
+    border: 1px solid #eee;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #555;
+    font-size: 14px;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 20px;
+    border: 2px solid #eee; /* Border lebih tebal dikit */
+    border-radius: 8px;
+    font-size: 15px;
+    transition: border-color 0.3s;
+    font-family: 'Poppins', sans-serif;
+}
+
+input:focus, select:focus {
+    outline: none;
+    border-color: var(--primary); /* Warna border berubah pas diklik */
+    background-color: #fff;
+}
+
+/* --- 8. BADGES & UTILS --- */
+.badge {
+    padding: 6px 12px;
+    border-radius: 20px;
+    color: white;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+.bg-in { background-color: var(--success); }
+.bg-out { background-color: var(--accent); }
+
+.menu-actions {
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 1px dashed #ddd;
+}
+
+.text-center { text-align: center; }
